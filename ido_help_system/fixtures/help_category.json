@@ -1,0 +1,156 @@
+[
+ {
+  "category_description": null,
+  "category_name": "Introduction",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 6,
+  "modified": "2026-05-31 09:15:06.026074",
+  "name": "Introduction",
+  "published": 1,
+  "route": "kb/introduction"
+ },
+ {
+  "category_description": null,
+  "category_name": "Setup",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 8,
+  "modified": "2026-05-31 09:15:06.543079",
+  "name": "Setup",
+  "published": 1,
+  "route": "kb/setup"
+ },
+ {
+  "category_description": null,
+  "category_name": "Data Management",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 6,
+  "modified": "2026-05-31 09:15:06.888719",
+  "name": "Data Management",
+  "published": 1,
+  "route": "kb/data-management"
+ },
+ {
+  "category_description": null,
+  "category_name": "Users and Permissions",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 6,
+  "modified": "2026-05-31 09:15:07.310051",
+  "name": "Users and Permissions",
+  "published": 1,
+  "route": "kb/users-and-permissions"
+ },
+ {
+  "category_description": null,
+  "category_name": "Accounting",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 43,
+  "modified": "2026-05-31 09:15:10.008109",
+  "name": "Accounting",
+  "published": 1,
+  "route": "kb/accounting"
+ },
+ {
+  "category_description": null,
+  "category_name": "Selling",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 13,
+  "modified": "2026-05-31 09:15:10.814910",
+  "name": "Selling",
+  "published": 1,
+  "route": "kb/selling"
+ },
+ {
+  "category_description": null,
+  "category_name": "Buying",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 8,
+  "modified": "2026-05-31 09:15:11.305614",
+  "name": "Buying",
+  "published": 1,
+  "route": "kb/buying"
+ },
+ {
+  "category_description": null,
+  "category_name": "Inventory (Stock)",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 15,
+  "modified": "2026-05-31 09:15:12.276536",
+  "name": "Inventory (Stock)",
+  "published": 1,
+  "route": "kb/inventory-stock"
+ },
+ {
+  "category_description": null,
+  "category_name": "HR & Payroll",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 31,
+  "modified": "2026-05-31 09:56:02.697790",
+  "name": "HR & Payroll",
+  "published": 1,
+  "route": "kb/hr-payroll"
+ },
+ {
+  "category_description": null,
+  "category_name": "CRM",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 6,
+  "modified": "2026-05-31 09:15:12.626969",
+  "name": "CRM",
+  "published": 1,
+  "route": "kb/crm"
+ },
+ {
+  "category_description": null,
+  "category_name": "Manufacturing",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 9,
+  "modified": "2026-05-31 09:15:13.193430",
+  "name": "Manufacturing",
+  "published": 1,
+  "route": "kb/manufacturing"
+ },
+ {
+  "category_description": null,
+  "category_name": "Projects",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 4,
+  "modified": "2026-05-31 09:15:13.453306",
+  "name": "Projects",
+  "published": 1,
+  "route": "kb/projects"
+ },
+ {
+  "category_description": null,
+  "category_name": "Assets",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 7,
+  "modified": "2026-05-31 09:15:13.859649",
+  "name": "Assets",
+  "published": 1,
+  "route": "kb/assets"
+ },
+ {
+  "category_description": null,
+  "category_name": "Printing & Branding",
+  "docstatus": 0,
+  "doctype": "Help Category",
+  "help_articles": 6,
+  "modified": "2026-05-31 09:15:14.207795",
+  "name": "Printing & Branding",
+  "published": 1,
+  "route": "kb/printing-branding"
+ }
+]

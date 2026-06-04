@@ -1,0 +1,225 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title or _("Help Article") }}{% endblock %}
+
+{% block page_content %}
+<style>
+	.ido-help-wrap {
+		display: flex;
+		gap: 32px;
+		background: #ffffff;
+		color: #1a202c;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		align-items: flex-start;
+	}
+	.ido-help-sidebar {
+		width: 260px;
+		flex: 0 0 260px;
+		border-right: 1px solid #e2e8f0;
+		padding: 8px 16px 24px 0;
+	}
+	.ido-help-sidebar details {
+		margin-bottom: 4px;
+	}
+	.ido-help-sidebar summary {
+		font-size: 11px;
+		text-transform: uppercase;
+		font-weight: 700;
+		color: #888;
+		margin-top: 16px;
+		cursor: pointer;
+		list-style: none;
+		padding: 6px 12px;
+		outline: none;
+	}
+	.ido-help-sidebar summary::-webkit-details-marker { display: none; }
+	.ido-help-sidebar summary::before {
+		content: "▸";
+		display: inline-block;
+		margin-right: 6px;
+		transition: transform 0.15s;
+		color: #aaa;
+	}
+	.ido-help-sidebar details[open] > summary::before {
+		transform: rotate(90deg);
+	}
+	.ido-help-link {
+		font-size: 14px;
+		color: #4a5568;
+		padding: 4px 12px;
+		display: block;
+		text-decoration: none;
+		border-left: 3px solid transparent;
+	}
+	.ido-help-link:hover {
+		color: #2490EF;
+		text-decoration: none;
+	}
+	.ido-help-link.active {
+		color: #2490EF;
+		border-left: 3px solid #2490EF;
+		background: #EBF5FF;
+		font-weight: 500;
+	}
+	.ido-help-main {
+		flex: 1 1 auto;
+		max-width: 800px;
+		min-width: 0;
+		padding: 8px 0;
+	}
+	.ido-help-main h1 {
+		font-size: 28px;
+		font-weight: 700;
+		margin-bottom: 24px;
+		color: #1a202c;
+	}
+	.ido-breadcrumb {
+		font-size: 13px;
+		color: #718096;
+		margin-bottom: 16px;
+	}
+	.ido-breadcrumb a {
+		color: #718096;
+		text-decoration: none;
+	}
+	.ido-breadcrumb a:hover { color: #2490EF; }
+	.ido-help-toc {
+		width: 200px;
+		flex: 0 0 200px;
+		font-size: 13px;
+		color: #666;
+		position: sticky;
+		top: 80px;
+		align-self: flex-start;
+		padding: 8px 0;
+	}
+	.ido-help-toc .toc-label {
+		font-size: 11px;
+		text-transform: uppercase;
+		font-weight: 700;
+		color: #888;
+		margin-bottom: 12px;
+		letter-spacing: 0.5px;
+	}
+	.ido-help-toc a {
+		display: block;
+		padding: 4px 0;
+		color: #666;
+		text-decoration: none;
+		border-left: 2px solid transparent;
+		padding-left: 12px;
+		margin-left: -2px;
+	}
+	.ido-help-toc a.toc-h3 { padding-left: 24px; font-size: 12px; }
+	.ido-help-toc a:hover { color: #2490EF; }
+	.ido-help-toc a.active { color: #2490EF; border-left-color: #2490EF; }
+	.ido-help-content { line-height: 1.7; color: #2d3748; }
+	.ido-help-content h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
+	.ido-help-content h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+	.ido-help-content p { margin-bottom: 12px; }
+	.ido-help-content code {
+		background: #f7fafc;
+		padding: 2px 6px;
+		border-radius: 3px;
+		font-size: 0.9em;
+	}
+	.ido-help-content pre {
+		background: #f7fafc;
+		padding: 12px;
+		border-radius: 6px;
+		overflow-x: auto;
+	}
+	@media (max-width: 992px) {
+		.ido-help-toc { display: none; }
+	}
+	@media (max-width: 768px) {
+		.ido-help-wrap { flex-direction: column; }
+		.ido-help-sidebar {
+			width: 100%; flex: 1 1 auto;
+			border-right: none; border-bottom: 1px solid #e2e8f0;
+		}
+	}
+</style>
+
+<div class="ido-help-wrap">
+	<aside class="ido-help-sidebar">
+		{% for cat in all_categories %}
+			{% set is_current_cat = namespace(value=False) %}
+			{% for art in cat.articles %}
+				{% if doc and art.name == doc.name %}{% set is_current_cat.value = True %}{% endif %}
+			{% endfor %}
+			<details {% if is_current_cat.value %}open{% endif %}>
+				<summary>{{ cat.category_name }}</summary>
+				{% for art in cat.articles %}
+					<a href="/{{ art.route }}"
+					   class="ido-help-link {% if doc and art.name == doc.name %}active{% endif %}">
+						{{ art.title }}
+					</a>
+				{% endfor %}
+			</details>
+		{% endfor %}
+	</aside>
+
+	<main class="ido-help-main">
+		<nav class="ido-breadcrumb">
+			<a href="/help">{{ _("Help") }}</a>
+			{% if category %}
+				&rsaquo; <a href="/{{ category.route }}">{{ category.category_name or category.name }}</a>
+			{% endif %}
+			&rsaquo; <span>{{ title }}</span>
+		</nav>
+		<h1>{{ title }}</h1>
+		<div class="ido-help-content from-markdown">
+			{{ content }}
+		</div>
+	</main>
+
+	<aside class="ido-help-toc">
+		<div class="toc-label">{{ _("On this page") }}</div>
+		<div id="ido-toc-list"></div>
+	</aside>
+</div>
+
+<script>
+(function() {
+	function slugify(s) {
+		return (s || '').toLowerCase().trim()
+			.replace(/[^\w\s-]/g, '')
+			.replace(/[\s_-]+/g, '-')
+			.replace(/^-+|-+$/g, '') || 'section';
+	}
+	function buildToc() {
+		var content = document.querySelector('.ido-help-content');
+		var list = document.getElementById('ido-toc-list');
+		if (!content || !list) return;
+		var headings = content.querySelectorAll('h2, h3');
+		if (!headings.length) {
+			list.parentElement.style.display = 'none';
+			return;
+		}
+		var used = {};
+		headings.forEach(function(h) {
+			if (!h.id) {
+				var base = slugify(h.textContent);
+				var id = base, i = 2;
+				while (used[id]) { id = base + '-' + i; i++; }
+				used[id] = true;
+				h.id = id;
+			} else {
+				used[h.id] = true;
+			}
+			var a = document.createElement('a');
+			a.href = '#' + h.id;
+			a.textContent = h.textContent;
+			a.className = 'toc-' + h.tagName.toLowerCase();
+			list.appendChild(a);
+		});
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', buildToc);
+	} else {
+		buildToc();
+	}
+})();
+</script>
+{% endblock %}

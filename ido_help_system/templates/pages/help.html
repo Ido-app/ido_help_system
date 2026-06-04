@@ -1,0 +1,139 @@
+{% extends "templates/web.html" %}
+
+{% block title %} {{ _("Help") }} {% endblock %}
+
+{% block header %}<h1>{{ _("Help") }}</h1>
+
+<div style="margin-bottom: 20px;">
+	<form action="/search_help" style="display: flex;">
+	<input name='q' class='form-control' type='text'
+		style='max-width: 400px; display: inline-block; margin-right: 10px;'
+		value='{{ frappe.form_dict.q or ''}}'
+		{% if not frappe.form_dict.q%}placeholder="{{ _("What do you need help with?") }}"{% endif %}>
+	<input type='submit'
+		class='btn btn-sm btn-light btn-search' value="{{ _("Search") }}">
+	</form>
+</div>
+
+{% for section in get_started_sections %}
+<div style="margin-bottom: 30px;">
+	<h2>{{ section["name"] }}</h2>
+	{% for item in section["items"] %}
+	<div style="margin: 20px 0;">
+		<a href="{{ item.link }}"><b>{{ item.title }}</b></a>
+		{% if item.description -%}
+		<p>{{ item.description }}</p>
+		{%- endif %}
+	</div>
+	{% endfor %}
+	<p><a href="/kb/support">{{ _("See All Articles") }}</a></p>
+	<hr>
+</div>
+{% endfor %}
+
+{% if help_categories %}
+<style>
+	.help-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+		margin-bottom: 40px;
+	}
+	.help-card {
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 10px;
+		padding: 20px;
+		transition: box-shadow 0.15s ease, border-color 0.15s ease;
+	}
+	.help-card:hover {
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+		border-color: #cbd5e0;
+	}
+	.help-card-title {
+		font-size: 16px;
+		font-weight: 700;
+		color: #1a202c;
+		margin: 0 0 4px 0;
+	}
+	.help-card-count {
+		font-size: 12px;
+		color: #718096;
+		margin-bottom: 12px;
+	}
+	.help-card-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.help-card-list li { margin: 0; }
+	.help-card-list a {
+		display: block;
+		padding: 4px 0;
+		font-size: 14px;
+		color: #4a5568;
+		text-decoration: none;
+		line-height: 1.4;
+	}
+	.help-card-list a:hover { color: #2490EF; text-decoration: none; }
+	.help-card-more {
+		display: inline-block;
+		margin-top: 10px;
+		font-size: 13px;
+		color: #2490EF;
+		text-decoration: none;
+		font-weight: 500;
+	}
+	.help-card-more:hover { text-decoration: underline; }
+	@media (max-width: 992px) { .help-grid { grid-template-columns: repeat(2, 1fr); } }
+	@media (max-width: 600px) { .help-grid { grid-template-columns: 1fr; } }
+</style>
+<div class="help-grid">
+	{% for cat in help_categories %}
+	<div class="help-card">
+		<div class="help-card-title">{{ cat.category_name }}</div>
+		<div class="help-card-count">{{ cat.articles | length }} {{ _("articles") }}</div>
+		<ul class="help-card-list">
+			{% for article in cat.articles[:5] %}
+			<li><a href="/{{ article.route }}">{{ article.title }}</a></li>
+			{% endfor %}
+		</ul>
+		{% if cat.articles | length > 5 %}
+		<a href="/{{ cat.route }}" class="help-card-more">{{ _("See all {0} articles").format(cat.articles | length) }} &rarr;</a>
+		{% endif %}
+	</div>
+	{% endfor %}
+</div>
+{% endif %}
+
+<div style="margin-bottom: 30px;">
+	<h2>{{ _("Forum Activity") }}</h2>
+	{% for topic in topics %}
+	<div style="margin: 20px 0;">
+		<a href="{{ topic[post_params.link] }}">
+			<b>{{ topic[post_params.title] }}</b>
+		</a>
+		{% if topic[post_params.description] -%}
+		<p>{{ topic[post_params.description] }}</p>
+		{%- endif %}
+	</div>
+	{% endfor %}
+	<p><a href="{{ forum_url }}">{{ _("Visit the forums") }}</a></p>
+	<hr>
+</div>
+
+{% if issues | len > 0 -%}
+<div style="margin-bottom: 20px;">
+	<h2>{{ _("Your tickets") }}</h2>
+		{% for doc in issues %}
+			{% include "templates/includes/issue_row.html" %}
+		{% endfor %}
+	<p><a href="/issues">{{ _("See all open tickets") }}</a></p>
+</div>
+
+<a href="/issues?new=1" class="btn btn-primary btn-new btn-sm">
+	{{ _("Open a new ticket") }}
+</a>
+{%- endif %}
+
+{% endblock %}

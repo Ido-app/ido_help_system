@@ -1,0 +1,160 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ category.category_name }}{% endblock %}
+
+{% block page_content %}
+<style>
+	.ido-help-wrap {
+		display: flex;
+		gap: 32px;
+		background: #ffffff;
+		color: #1a202c;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		align-items: flex-start;
+	}
+	.ido-help-sidebar {
+		width: 260px;
+		flex: 0 0 260px;
+		border-right: 1px solid #e2e8f0;
+		padding: 8px 16px 24px 0;
+	}
+	.ido-help-sidebar details { margin-bottom: 4px; }
+	.ido-help-sidebar summary {
+		font-size: 11px;
+		text-transform: uppercase;
+		font-weight: 700;
+		color: #888;
+		margin-top: 16px;
+		cursor: pointer;
+		list-style: none;
+		padding: 6px 12px;
+		outline: none;
+	}
+	.ido-help-sidebar summary::-webkit-details-marker { display: none; }
+	.ido-help-sidebar summary::before {
+		content: "▸";
+		display: inline-block;
+		margin-right: 6px;
+		transition: transform 0.15s;
+		color: #aaa;
+	}
+	.ido-help-sidebar details[open] > summary::before { transform: rotate(90deg); }
+	.ido-help-sidebar summary.current { color: #2490EF; }
+	.ido-help-link {
+		font-size: 14px;
+		color: #4a5568;
+		padding: 4px 12px;
+		display: block;
+		text-decoration: none;
+		border-left: 3px solid transparent;
+	}
+	.ido-help-link:hover { color: #2490EF; text-decoration: none; }
+	.ido-help-main {
+		flex: 1 1 auto;
+		max-width: 900px;
+		min-width: 0;
+		padding: 8px 0;
+	}
+	.ido-help-main h1 {
+		font-size: 28px;
+		font-weight: 700;
+		margin-bottom: 8px;
+		color: #1a202c;
+	}
+	.ido-breadcrumb {
+		font-size: 13px;
+		color: #718096;
+		margin-bottom: 16px;
+	}
+	.ido-breadcrumb a { color: #718096; text-decoration: none; }
+	.ido-breadcrumb a:hover { color: #2490EF; }
+	.ido-category-description {
+		font-size: 15px;
+		color: #4a5568;
+		margin: 0 0 24px 0;
+		line-height: 1.6;
+	}
+	.ido-article-count {
+		font-size: 13px;
+		color: #718096;
+		margin-bottom: 16px;
+	}
+	.ido-article-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		border-top: 1px solid #e2e8f0;
+	}
+	.ido-article-list li {
+		border-bottom: 1px solid #e2e8f0;
+		margin: 0;
+	}
+	.ido-article-list a {
+		display: block;
+		padding: 12px 4px;
+		font-size: 15px;
+		color: #2d3748;
+		text-decoration: none;
+		line-height: 1.4;
+		transition: color 0.12s, padding-left 0.12s;
+	}
+	.ido-article-list a:hover {
+		color: #2490EF;
+		padding-left: 8px;
+		text-decoration: none;
+	}
+	.ido-empty {
+		padding: 24px;
+		background: #f7fafc;
+		border-radius: 8px;
+		color: #718096;
+		font-size: 14px;
+		text-align: center;
+	}
+	@media (max-width: 768px) {
+		.ido-help-wrap { flex-direction: column; }
+		.ido-help-sidebar {
+			width: 100%; flex: 1 1 auto;
+			border-right: none; border-bottom: 1px solid #e2e8f0;
+		}
+	}
+</style>
+
+<div class="ido-help-wrap">
+	<aside class="ido-help-sidebar">
+		{% for cat in all_categories %}
+			{% set is_current_cat = cat.name == category.name %}
+			<details {% if is_current_cat %}open{% endif %}>
+				<summary class="{% if is_current_cat %}current{% endif %}">{{ cat.category_name }}</summary>
+				{% for art in cat.articles %}
+					<a href="/{{ art.route }}" class="ido-help-link">{{ art.title }}</a>
+				{% endfor %}
+			</details>
+		{% endfor %}
+	</aside>
+
+	<main class="ido-help-main">
+		<nav class="ido-breadcrumb">
+			<a href="/help">{{ _("Help") }}</a>
+			&rsaquo; <span>{{ category.category_name }}</span>
+		</nav>
+		<h1>{{ category.category_name }}</h1>
+		{% if category.category_description %}
+		<p class="ido-category-description">{{ category.category_description }}</p>
+		{% endif %}
+		<div class="ido-article-count">
+			{{ articles | length }} {{ _("articles") }}
+		</div>
+
+		{% if articles %}
+		<ul class="ido-article-list">
+			{% for article in articles %}
+			<li><a href="/{{ article.route }}">{{ article.title }}</a></li>
+			{% endfor %}
+		</ul>
+		{% else %}
+		<div class="ido-empty">{{ _("No articles published in this category yet.") }}</div>
+		{% endif %}
+	</main>
+</div>
+{% endblock %}
